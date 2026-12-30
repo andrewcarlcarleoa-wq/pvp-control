@@ -1,0 +1,23 @@
+{
+  "mode": "nethpot",
+  "label": "nethpot-cycle-r9",
+  "ourName": "KitMineN9",
+  "miaName": "KitMiaN9",
+  "durationSeconds": 100,
+  "ourKills": 1,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": false,
+  "miaKitClaimed": false,
+  "ourKitClaimError": "inventory-full",
+  "miaKitClaimError": "inventory-full",
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": true,
+  "miaKill": false,
+  "valid": false
+}

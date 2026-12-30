@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "jsk",
+  "state": "stopped",
+  "supervisorPid": 16837,
+  "childPid": null,
+  "run": 6,
+  "failures": 5,
+  "restarts": 6,
+  "reconnectEnabled": true,
+  "nextRestartAt": null,
+  "lastExit": {
+    "code": 0,
+    "signal": null,
+    "uptimeMs": 9606,
+    "at": "2026-12-13T08:37:58.253Z"
+  },
+  "stopReason": "console quit",
+  "updatedAt": "2026-12-13T08:38:44.584Z"
+}

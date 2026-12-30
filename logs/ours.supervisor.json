@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "ours",
+  "state": "stopped",
+  "supervisorPid": 21988,
+  "childPid": null,
+  "run": 1,
+  "failures": 0,
+  "restarts": 0,
+  "reconnectEnabled": true,
+  "nextRestartAt": null,
+  "lastExit": {
+    "code": 0,
+    "signal": null,
+    "uptimeMs": 32144,
+    "at": "2026-12-25T11:29:57.090Z"
+  },
+  "stopReason": "console quit",
+  "updatedAt": "2026-12-25T11:29:57.090Z"
+}

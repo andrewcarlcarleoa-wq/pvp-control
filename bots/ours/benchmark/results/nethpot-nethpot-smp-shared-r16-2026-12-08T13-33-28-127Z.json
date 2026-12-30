@@ -1,0 +1,23 @@
+{
+  "mode": "nethpot",
+  "label": "nethpot-smp-shared-r16",
+  "ourName": "KNe62f3e1d",
+  "miaName": "MN7eeda016",
+  "durationSeconds": 120,
+  "ourKills": 0,
+  "miaKills": 1,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": "inventory-full",
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": true,
+  "valid": true
+}

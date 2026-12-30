@@ -1,0 +1,60 @@
+export type StrafeSide = 'left' | 'right';
+export type ComboPreference = 0 | 1 | 2;
+export interface PlaystyleDefinition {
+    id: number;
+    key: string;
+    name: string;
+    family: string;
+    variant: string;
+    aggression: number;
+    spacingBias: number;
+    preferredStrafeSide: StrafeSide;
+    comboPreference: ComboPreference;
+    reactionScale: number;
+    aimJitter: number;
+    verticalJitter: number;
+    trackingLagSeconds: number;
+    yawTurnDegreesPerSecond: number;
+    pitchTurnDegreesPerSecond: number;
+    turnAccelerationDegreesPerSecond2: number;
+    turnResponsiveness: number;
+    maxAimStep: number;
+    strafeHoldProbability: number;
+    strafeTempo: number;
+    punishBias: number;
+    retreatBias: number;
+    predictionLeadSeconds: number;
+}
+export declare const PLAYSTYLES: readonly PlaystyleDefinition[];
+export declare const PLAYSTYLE_COUNT: number;
+export declare const DEFAULT_FLEET_STYLE_KEYS: Readonly<Record<string, string>>;
+export declare function getPlaystyle(reference: number | string): PlaystyleDefinition;
+export declare function playstyleSignature(style: PlaystyleDefinition): string;
+export declare function validatePlaystyleRegistry(styles?: readonly PlaystyleDefinition[]): void;
+export declare function nearestPlaystyle(legacy?: {
+    baseAggression?: number;
+    spacingBias?: number;
+    comboPreference?: number;
+    preferredStrafeSide?: string;
+}): PlaystyleDefinition;
+export declare function resolvePlaystyle(config?: {
+    styleKey?: string;
+    styleId?: number;
+    baseAggression?: number;
+    spacingBias?: number;
+    comboPreference?: number;
+    preferredStrafeSide?: string;
+}): PlaystyleDefinition;
+export declare function humanizeConfigForStyle<T extends Record<string, unknown>>(base: T, style: PlaystyleDefinition): T & {
+    playstyleKey: string;
+    reactionScale: number;
+    aimJitter: number;
+    verticalJitter: number;
+    trackingLagSeconds: number;
+    yawTurnDegreesPerSecond: number;
+    pitchTurnDegreesPerSecond: number;
+    turnAccelerationDegreesPerSecond2: number;
+    turnResponsiveness: number;
+    maxAimStep: number;
+};
+export declare function assertUniqueFleetStyles(assignments: Readonly<Record<string, string>>): void;

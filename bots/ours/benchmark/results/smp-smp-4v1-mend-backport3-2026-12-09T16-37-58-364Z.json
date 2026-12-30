@@ -1,0 +1,48 @@
+{
+  "mode": "smp",
+  "label": "smp-4v1-mend-backport3",
+  "ourName": "K18f3ecc",
+  "opponents": [
+    {
+      "tag": "mia",
+      "name": "mia43827",
+      "root": "/media/yui/E67C15877C1553A1/lpk/MiaEldarth-working"
+    },
+    {
+      "tag": "eddie",
+      "name": "eddie0d9b3",
+      "root": "/media/yui/E67C15877C1553A1/lpk/Eddielpck-working"
+    },
+    {
+      "tag": "dash",
+      "name": "dashefb4a",
+      "root": "/media/yui/E67C15877C1553A1/lpk/TheDashKiller2k"
+    },
+    {
+      "tag": "jsk",
+      "name": "jskf0c1d",
+      "root": "/media/yui/E67C15877C1553A1/lpk/JSKMPotter3100"
+    }
+  ],
+  "targetKills": 10,
+  "ourKills": 0,
+  "opponentKills": 0,
+  "firstBlood": null,
+  "deathEvents": [],
+  "ourKitClaimed": true,
+  "opponentKitClaims": {
+    "mia": true,
+    "eddie": true,
+    "dash": true,
+    "jsk": true
+  },
+  "opponentKitReclaims": {
+    "mia": 0,
+    "eddie": 0,
+    "dash": 0,
+    "jsk": 0
+  },
+  "combatStarted": true,
+  "unexpectedDisconnect": false,
+  "valid": true
+}

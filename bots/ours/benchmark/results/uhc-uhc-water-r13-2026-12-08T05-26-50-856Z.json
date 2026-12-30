@@ -1,0 +1,23 @@
+{
+  "mode": "uhc",
+  "label": "uhc-water-r13",
+  "ourName": "KUe4df1c89",
+  "miaName": "MUb7630e64",
+  "durationSeconds": 100,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": null,
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false,
+  "valid": true
+}

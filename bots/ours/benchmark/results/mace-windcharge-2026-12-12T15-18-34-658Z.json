@@ -1,0 +1,12 @@
+{
+  "reason": "launch-smash-and-recovery-observed",
+  "ourName": "K1adb08c",
+  "miaName": "MSbc1c48",
+  "launches": 3,
+  "windBurstBounces": 1,
+  "smashAttackPaths": 0,
+  "recoveries": 2,
+  "tickErrors": [],
+  "disconnects": [],
+  "valid": true
+}

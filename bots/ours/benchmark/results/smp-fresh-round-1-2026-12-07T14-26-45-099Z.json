@@ -1,0 +1,17 @@
+{
+  "mode": "smp",
+  "label": "fresh-round-1",
+  "ourName": "ArenaMineA",
+  "miaName": "ArenaMiaB",
+  "durationSeconds": 90,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false
+}

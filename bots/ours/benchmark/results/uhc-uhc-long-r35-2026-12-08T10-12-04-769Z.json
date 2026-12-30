@@ -1,0 +1,23 @@
+{
+  "mode": "uhc",
+  "label": "uhc-long-r35",
+  "ourName": "KUb6f14d75",
+  "miaName": "MU06353ddd",
+  "durationSeconds": 150,
+  "ourKills": 0,
+  "miaKills": 2,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": null,
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": true,
+  "valid": true
+}

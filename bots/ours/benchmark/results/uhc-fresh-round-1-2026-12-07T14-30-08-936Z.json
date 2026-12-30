@@ -1,0 +1,17 @@
+{
+  "mode": "uhc",
+  "label": "fresh-round-1",
+  "ourName": "ArenaMineU",
+  "miaName": "ArenaMiaU",
+  "durationSeconds": 75,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false
+}

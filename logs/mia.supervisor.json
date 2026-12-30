@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "mia",
+  "state": "stopped",
+  "supervisorPid": 37495,
+  "childPid": null,
+  "run": 7,
+  "failures": 2,
+  "restarts": 6,
+  "reconnectEnabled": true,
+  "nextRestartAt": null,
+  "lastExit": {
+    "code": 0,
+    "signal": null,
+    "uptimeMs": 54971,
+    "at": "2026-12-24T14:38:34.677Z"
+  },
+  "stopReason": "console quit",
+  "updatedAt": "2026-12-24T14:38:34.679Z"
+}

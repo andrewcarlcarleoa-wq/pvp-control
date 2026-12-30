@@ -1,0 +1,14 @@
+{
+  "name": "@pvp-fleet/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared TypeScript playstyle, humanization, opponent-model, and adaptive-combat core.",
+  "scripts": {
+    "build": "../../mineflayer-pvp-skills/bot/node_modules/.bin/tsc -p tsconfig.json",
+    "check": "npm run build && node --check dist/playstyles.js && node --check dist/opponent-model.js && node --check dist/adaptive-tactics.js && node --check dist/humanize.js && node --check dist/playstyle-controller.js",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

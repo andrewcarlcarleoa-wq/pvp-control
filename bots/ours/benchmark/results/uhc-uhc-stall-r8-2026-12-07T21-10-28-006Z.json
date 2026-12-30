@@ -1,0 +1,20 @@
+{
+  "mode": "uhc",
+  "label": "uhc-stall-r8",
+  "ourName": "KitMineU8",
+  "miaName": "KitMiaU8",
+  "durationSeconds": 75,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false
+}

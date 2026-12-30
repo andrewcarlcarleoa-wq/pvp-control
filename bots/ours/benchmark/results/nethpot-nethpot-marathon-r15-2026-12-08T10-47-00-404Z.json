@@ -1,0 +1,23 @@
+{
+  "mode": "nethpot",
+  "label": "nethpot-marathon-r15",
+  "ourName": "KNe03db73e",
+  "miaName": "MN7a520028",
+  "durationSeconds": 300,
+  "ourKills": 25,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": null,
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": true,
+  "miaKill": false,
+  "valid": true
+}

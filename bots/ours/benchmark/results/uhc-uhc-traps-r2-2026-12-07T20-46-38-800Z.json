@@ -1,0 +1,20 @@
+{
+  "mode": "uhc",
+  "label": "uhc-traps-r2",
+  "ourName": "KitMineU2",
+  "miaName": "KitMiaU2",
+  "durationSeconds": 120,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false
+}

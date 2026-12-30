@@ -1,0 +1,20 @@
+{
+  "name": "minecraft-ai-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mineflayer PvP bot with Python launcher/controller.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js --config config/bot.json",
+    "check": "npm run build:core && node --check src/modules/shared-core.js && node --check src/modules/adaptive-runtime.js && node --check src/modules/playstyle.js && node --check src/index.js && node --check src/modules/backup-coordinator.js && node --check src/modules/captcha.js && node --check src/modules/combat.js && node --check src/modules/dashboard.js && node --check src/modules/healing.js && node --check src/modules/humanize.js && node --check src/modules/inventory.js && node --check src/modules/minigame.js && node --check src/modules/server-journey.js && node --check src/modules/utility.js && node --check src/modules/shop.js && node --check src/modules/util.js && node --check src/modules/work.js",
+    "test": "node --test",
+    "build:core": "npm --prefix ../pvp-control/core run build",
+    "prestart": "npm run build:core"
+  },
+  "dependencies": {
+    "mineflayer": "4.39.0",
+    "mineflayer-pathfinder": "latest",
+    "pngjs": "^7.0.0",
+    "vec3": "latest"
+  }
+}

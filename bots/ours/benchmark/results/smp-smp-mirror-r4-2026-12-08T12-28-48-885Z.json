@@ -1,0 +1,23 @@
+{
+  "mode": "smp",
+  "label": "smp-mirror-r4",
+  "ourName": "KSf28aad35",
+  "miaName": "MSb9e9a457",
+  "durationSeconds": 90,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": null,
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false,
+  "valid": true
+}

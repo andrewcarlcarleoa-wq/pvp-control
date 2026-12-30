@@ -1,0 +1,20 @@
+{
+  "mode": "uhc",
+  "label": "uhc-skip-r10",
+  "ourName": "KitMineA1",
+  "miaName": "KitMiaA1",
+  "durationSeconds": 90,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false
+}

@@ -1,0 +1,23 @@
+{
+  "mode": "uhc",
+  "label": "uhc-kite-r30",
+  "ourName": "KU9b1a1d66",
+  "miaName": "MU2f8be39c",
+  "durationSeconds": 90,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": null,
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false,
+  "valid": true
+}

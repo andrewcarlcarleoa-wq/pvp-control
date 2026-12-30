@@ -1,0 +1,50 @@
+{
+  "mode": "smp",
+  "label": "smp-4v1-ft10-r5",
+  "ourName": "K14d54c6",
+  "opponents": [
+    {
+      "tag": "mia",
+      "name": "miadfa22",
+      "root": "/media/yui/E67C15877C1553A1/lpk/MiaEldarth-working"
+    },
+    {
+      "tag": "eddie",
+      "name": "eddie4f7c0",
+      "root": "/media/yui/E67C15877C1553A1/lpk/Eddielpck-working"
+    },
+    {
+      "tag": "dash",
+      "name": "dash62927",
+      "root": "/media/yui/E67C15877C1553A1/lpk/TheDashKiller2k"
+    },
+    {
+      "tag": "jsk",
+      "name": "jsk03aad",
+      "root": "/media/yui/E67C15877C1553A1/lpk/JSKMPotter3100"
+    }
+  ],
+  "targetKills": 10,
+  "ourKills": 0,
+  "opponentKills": 1,
+  "firstBlood": "opponents:dash",
+  "deathEvents": [
+    "[09:28:36] [chat] K14d54c6 was slain by dash62927"
+  ],
+  "ourKitClaimed": true,
+  "opponentKitClaims": {
+    "mia": true,
+    "eddie": true,
+    "dash": true,
+    "jsk": true
+  },
+  "opponentKitReclaims": {
+    "mia": 0,
+    "eddie": 0,
+    "dash": 0,
+    "jsk": 0
+  },
+  "combatStarted": true,
+  "unexpectedDisconnect": false,
+  "valid": true
+}

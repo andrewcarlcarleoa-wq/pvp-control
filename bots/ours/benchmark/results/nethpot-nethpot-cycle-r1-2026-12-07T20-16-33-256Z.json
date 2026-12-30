@@ -1,0 +1,17 @@
+{
+  "mode": "nethpot",
+  "label": "nethpot-cycle-r1",
+  "ourName": "KitMineN7",
+  "miaName": "KitMiaN7",
+  "durationSeconds": 90,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": false,
+  "miaTargetAcquired": false,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false
+}

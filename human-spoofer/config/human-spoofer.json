@@ -1,0 +1,40 @@
+{
+  "enabled": true,
+  "rotation": {
+    "enabled": true,
+    "quantizeGcd": true,
+    "mouseSensitivity": 0.5,
+    "tremorPixels": 0
+  },
+  "idle": {
+    "enabled": true,
+    "onlyWhenStill": true,
+    "lookQuietMs": 1500,
+    "minIntervalMs": 5000,
+    "maxIntervalMs": 14000,
+    "maxYawDeg": 12,
+    "maxPitchDeg": 6,
+    "maxFidgetYawDeg": 1.2,
+    "glanceChance": 0.62,
+    "fidgetChance": 0.2,
+    "sneakChance": 0.1,
+    "jumpChance": 0.04
+  },
+  "brand": {
+    "enabled": true,
+    "name": "vanilla",
+    "locale": "en_US",
+    "viewDistance": 8,
+    "chatFlags": "enabled",
+    "chatColors": true,
+    "skinParts": 127,
+    "mainHand": "right",
+    "refreshMs": 0
+  },
+  "input": {
+    "enabled": false,
+    "attackJitterMs": 6
+  },
+  "statusFile": "runtime/human-spoofer.json",
+  "statusIntervalMs": 15000
+}

@@ -1,0 +1,23 @@
+{
+  "mode": "smp",
+  "label": "smp-totem-test",
+  "ourName": "KSa59f16e5",
+  "miaName": "MS710293d6",
+  "durationSeconds": 90,
+  "ourKills": 0,
+  "miaKills": 1,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": "inventory-full",
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": true,
+  "valid": true
+}

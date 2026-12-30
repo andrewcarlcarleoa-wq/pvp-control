@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "rootDir": "ts",
+    "outDir": "dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "typeRoots": ["../../mineflayer-pvp-skills/bot/node_modules/@types"],
+    "declaration": true,
+    "sourceMap": false
+  },
+  "include": ["ts/**/*.ts"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "minecraft-human-spoofer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wire-level client human spoofer for Mineflayer bots: rotation GCD quantization, idle micro-behavior, client settings spoofing, optional attack jitter.",
+  "main": "src/index.js",
+  "scripts": {
+    "check": "node --check src/index.js && node --check src/rotation.js && node --check src/idle.js && node --check src/brand.js && node --check src/util.js && node --check preload.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mode": "uhc",
+  "label": "uhc-pressure-r14",
+  "ourName": "KU7f891a13",
+  "miaName": "MUff47e7c4",
+  "durationSeconds": 100,
+  "ourKills": 0,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": null,
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": false,
+  "miaKill": false,
+  "valid": true
+}

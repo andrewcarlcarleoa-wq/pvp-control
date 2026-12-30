@@ -1,0 +1,57 @@
+{
+  "mode": "smp",
+  "label": "smp-10v5",
+  "ourName": "K1a87821",
+  "opponents": [
+    {
+      "tag": "mia",
+      "name": "MS87f508",
+      "root": "/media/yui/E67C15877C1553A1/lpk/MiaEldarth-working"
+    },
+    {
+      "tag": "eddie",
+      "name": "ESecd107",
+      "root": "/media/yui/E67C15877C1553A1/lpk/Eddielpck-working"
+    },
+    {
+      "tag": "dash",
+      "name": "DSb0a143",
+      "root": "/media/yui/E67C15877C1553A1/lpk/TheDashKiller2k"
+    },
+    {
+      "tag": "jsk",
+      "name": "JSc68339",
+      "root": "/media/yui/E67C15877C1553A1/lpk/JSKMPotter3100"
+    }
+  ],
+  "targetKills": 10,
+  "ourKills": 0,
+  "opponentKills": 0,
+  "firstBlood": null,
+  "deathEvents": [],
+  "ourKitClaimed": true,
+  "ourKitClaimError": null,
+  "opponentKitClaims": {
+    "mia": true,
+    "eddie": true,
+    "dash": true,
+    "jsk": true
+  },
+  "opponentKitClaimErrors": {
+    "mia": null,
+    "eddie": null,
+    "dash": null,
+    "jsk": null
+  },
+  "opponentKitReclaims": {
+    "mia": 0,
+    "eddie": 0,
+    "dash": 0,
+    "jsk": 0
+  },
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "unexpectedDisconnect": false,
+  "valid": true
+}

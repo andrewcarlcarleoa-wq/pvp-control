@@ -1,0 +1,43 @@
+{
+  "server": {
+    "host": "wishfulsmp.playwithbao.com",
+    "port": 25565,
+    "version": "1.21.11"
+  },
+  "reconnect": {
+    "enabled": true,
+    "initialDelayMs": 5000,
+    "maxDelayMs": 120000,
+    "stableUptimeMs": 300000,
+    "jitterRatio": 0.2,
+    "maxRestarts": 0
+  },
+  "owner": "lilylex",
+  "bots": {
+    "ours": {
+      "dir": "/media/yui/E67C15877C1553A1/lpk/mineflayer-pvp-skills/bot",
+      "build": true,
+      "note": "Newest PvP model (TypeScript SMP style + JS modules)"
+    },
+    "mia": {
+      "dir": "/media/yui/E67C15877C1553A1/lpk/MiaEldarth-working",
+      "build": false,
+      "note": "Reference bot, upgraded in place"
+    },
+    "eddie": {
+      "dir": "/media/yui/E67C15877C1553A1/lpk/Eddielpck-working",
+      "build": false,
+      "note": "Reference bot, upgraded in place"
+    },
+    "dash": {
+      "dir": "/media/yui/E67C15877C1553A1/lpk/TheDashKiller2k",
+      "build": false,
+      "note": "Reference bot, upgraded in place"
+    },
+    "jsk": {
+      "dir": "/media/yui/E67C15877C1553A1/lpk/JSKMPotter3100",
+      "build": false,
+      "note": "Reference bot, upgraded in place"
+    }
+  }
+}

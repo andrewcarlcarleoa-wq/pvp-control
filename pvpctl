@@ -1,0 +1,529 @@
+#!/usr/bin/env bash
+# pvpctl - start, stop, and console-control the five updated PvP bots.
+set -euo pipefail
+
+CONTROL_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+MANIFEST="$CONTROL_DIR/bots.json"
+LOG_DIR="$CONTROL_DIR/logs"
+PREFIX="pvp-"
+
+if [[ -f "$CONTROL_DIR/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$CONTROL_DIR/.env"
+  set +a
+fi
+
+die() { echo "error: $*" >&2; exit 1; }
+need_tmux() { command -v tmux >/dev/null 2>&1 || die "tmux is required"; }
+need_node() { command -v node >/dev/null 2>&1 || die "node is required"; }
+
+bot_names() {
+  node -e 'const m=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(Object.keys(m.bots).join(" "))' "$MANIFEST"
+}
+
+bot_field() {
+  node -e 'const m=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const v=m.bots?.[process.argv[2]]?.[process.argv[3]];process.stdout.write(v==null?"":String(v))' "$MANIFEST" "$1" "$2"
+}
+
+manifest_field() {
+  node -e 'const m=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const v=m[process.argv[2]]?.[process.argv[3]];process.stdout.write(v==null?"":String(v))' "$MANIFEST" "$1" "$2"
+}
+
+is_name() { bot_names | tr ' ' '\n' | grep -qx "$1"; }
+
+session_of() { echo "${PREFIX}$1"; }
+
+is_running() {
+  tmux has-session -t "$(session_of "$1")" 2>/dev/null
+}
+
+pane_dead() {
+  [[ "$(tmux list-panes -t "$(session_of "$1")" -F '#{pane_dead}' 2>/dev/null | head -1)" == "1" ]]
+}
+
+ensure_known() {
+  local name="$1"
+  [[ -n "$name" ]] || die "bot name required (one of: $(bot_names) | all)"
+  [[ "$name" == "all" ]] || is_name "$name" || die "unknown bot '$name' (one of: $(bot_names))"
+}
+
+expand_names() {
+  if [[ "$1" == "all" ]]; then bot_names; else echo "$1"; fi
+}
+
+write_username() {
+  local name="$1" username="$2" file
+  file="$(bot_field "$name" dir)/config/bot.json"
+  USERNAME="$username" FILE="$file" node -e '
+    const fs = require("fs")
+    const file = process.env.FILE
+    const username = process.env.USERNAME
+    const text = fs.readFileSync(file, "utf8")
+    if (!/"username"\s*:/.test(text)) throw new Error("no username field in " + file)
+    fs.writeFileSync(file, text.replace(/("username"\s*:\s*")[^"]*(")/, `$1${username}$2`))
+  '
+  echo "  username -> $username"
+}
+
+fresh_username() {
+  local name="$1"
+  case "$name" in
+    ours)  echo "K1$(openssl rand -hex 3)" ;;
+    mia)   echo "MS$(openssl rand -hex 3)" ;;
+    eddie) echo "ES$(openssl rand -hex 3)" ;;
+    dash)  echo "DS$(openssl rand -hex 3)" ;;
+    jsk)   echo "JS$(openssl rand -hex 3)" ;;
+    *)     echo "PV$(openssl rand -hex 3)" ;;
+  esac
+}
+
+sync_team() {
+  local owner
+  owner="$(node -e 'const m=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(String(m.owner||""))' "$MANIFEST")"
+  OWNER="$owner" MANIFEST="$MANIFEST" node -e '
+    const fs = require("fs")
+    const manifest = JSON.parse(fs.readFileSync(process.env.MANIFEST, "utf8"))
+    const names = []
+    for (const bot of Object.values(manifest.bots)) {
+      const config = JSON.parse(fs.readFileSync(bot.dir + "/config/bot.json", "utf8"))
+      const name = config.connection?.username
+      if (name) names.push(String(name))
+    }
+    const teammates = [...new Set(names)]
+    for (const bot of Object.values(manifest.bots)) {
+      const file = bot.dir + "/config/bot.json"
+      const config = JSON.parse(fs.readFileSync(file, "utf8"))
+      config.combat = config.combat || {}
+      config.combat.team = { ...(config.combat.team || {}), enabled: true, teammates }
+      fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n")
+    }
+    console.log("team: " + teammates.join(", "))
+  '
+}
+
+supervisor_accepts_commands() {
+  local file="$LOG_DIR/$1.supervisor.json"
+  [[ -f "$file" ]] || return 0
+  FILE="$file" node -e '
+    const fs = require("fs")
+    let data
+    try { data = JSON.parse(fs.readFileSync(process.env.FILE, "utf8")) } catch (_) { process.exit(0) }
+    process.exit(data.state === "running" || data.state === "starting" ? 0 : 1)
+  '
+}
+
+reload_running() {
+  local skip="${1:-}" name
+  for name in $(bot_names); do
+    [[ "$name" == "$skip" ]] && continue
+    if is_running "$name" && ! pane_dead "$name"; then
+      if ! supervisor_accepts_commands "$name"; then
+        echo "  $name: offline; teammate reload skipped"
+        continue
+      fi
+      cmd_one "$name" "reload config" >/dev/null
+      echo "  $name: reloaded teammate list"
+    fi
+  done
+}
+
+start_one() {
+  local name="$1" dir sess log
+  dir="$(bot_field "$name" dir)"
+  sess="$(session_of "$name")"
+  log="$LOG_DIR/$name.log"
+
+  [[ -d "$dir" ]] || die "$name: missing directory $dir"
+  if is_running "$name"; then
+    if pane_dead "$name"; then
+      tmux kill-session -t "$sess" 2>/dev/null || true
+    else
+      echo "$name: already running ($sess)"
+      return 0
+    fi
+  fi
+
+  mkdir -p "$LOG_DIR"
+
+  if [[ "$(bot_field "$name" build)" == "true" ]]; then
+    echo "$name: building TypeScript..."
+    (cd "$dir" && npm run build:ts >/dev/null)
+  fi
+
+  local -a env_args=()
+  local host port
+  # Explicit environment overrides win over the shared manifest. Without this,
+  # editing config/bot.json has no effect because src/index.js prefers MC_HOST.
+  host="${MC_HOST:-$(manifest_field server host)}"
+  port="${MC_PORT:-$(manifest_field server port)}"
+  env_args=(-e "MC_HOST=$host" -e "MC_PORT=$port")
+  if [[ -n "${MC_VERSION:-}" ]]; then
+    env_args+=(-e "MC_VERSION=$MC_VERSION")
+  fi
+  if [[ -n "${MC_SERVER_PASSWORD:-}" ]]; then
+    env_args+=(-e "MC_SERVER_PASSWORD=$MC_SERVER_PASSWORD")
+  else
+    echo "warning: MC_SERVER_PASSWORD is not set; the server will likely reject the login" >&2
+  fi
+  echo "$name: target -> $host:$port${MC_VERSION:+ (version $MC_VERSION)}"
+
+  # Attach the human spoofer with node --require. Do not use NODE_OPTIONS for
+  # this: the workspace path contains spaces and NODE_OPTIONS splits on
+  # whitespace. The preload attaches in a disabled state when HUMAN_SPOOFER=0.
+  local preload="$CONTROL_DIR/human-spoofer/preload.js"
+  local spoof_cfg="$CONTROL_DIR/human-spoofer/config/human-spoofer.json"
+  local -a node_args=(node)
+  local spoof_state="${HUMAN_SPOOFER:-1}"
+  if [[ -f "$preload" ]]; then
+    node_args+=(--require "$preload")
+    env_args+=(-e "HUMAN_SPOOFER=$spoof_state")
+    [[ -f "$spoof_cfg" ]] && env_args+=(-e "HUMAN_SPOOFER_CONFIG=$spoof_cfg")
+    if [[ "$spoof_state" == "0" ]]; then
+      echo "$name: human spoofer attached but disabled"
+    else
+      echo "$name: human spoofer -> $spoof_state"
+    fi
+  else
+    echo "$name: human spoofer unavailable (missing $preload)" >&2
+  fi
+
+  node_args+=(src/index.js --config config/bot.json)
+  local node_cmd
+  printf -v node_cmd '%q ' "${node_args[@]}"
+  node_cmd="${node_cmd% }"
+
+  # Keep the bot process under one shared supervisor. Unexpected exits restart
+  # with bounded backoff; an explicit quit still terminates the pane.
+  local reconnect reconnect_initial reconnect_max reconnect_stable reconnect_jitter reconnect_limit
+  reconnect="$(manifest_field reconnect enabled)"
+  reconnect_initial="$(manifest_field reconnect initialDelayMs)"
+  reconnect_max="$(manifest_field reconnect maxDelayMs)"
+  reconnect_stable="$(manifest_field reconnect stableUptimeMs)"
+  reconnect_jitter="$(manifest_field reconnect jitterRatio)"
+  reconnect_limit="$(manifest_field reconnect maxRestarts)"
+  local -a supervisor_args=(node "$CONTROL_DIR/supervisor.js" --name "$name" --dir "$dir" --state-file "$LOG_DIR/$name.supervisor.json")
+  [[ "$reconnect" == "false" ]] && supervisor_args+=(--no-reconnect)
+  [[ -n "$reconnect_initial" ]] && supervisor_args+=(--initial-delay-ms "$reconnect_initial")
+  [[ -n "$reconnect_max" ]] && supervisor_args+=(--max-delay-ms "$reconnect_max")
+  [[ -n "$reconnect_stable" ]] && supervisor_args+=(--stable-uptime-ms "$reconnect_stable")
+  [[ -n "$reconnect_jitter" ]] && supervisor_args+=(--jitter-ratio "$reconnect_jitter")
+  [[ -n "$reconnect_limit" ]] && supervisor_args+=(--max-restarts "$reconnect_limit")
+  if [[ -n "${PVP_RECONNECT:-}" ]]; then
+    env_args+=(-e "PVP_RECONNECT=$PVP_RECONNECT")
+  fi
+  local supervisor_cmd
+  printf -v supervisor_cmd '%q ' "${supervisor_args[@]}"
+  supervisor_cmd="${supervisor_cmd% }"
+
+  echo "=== $(date -Is) start $name in $dir ===" >> "$log"
+  tmux new-session -d -s "$sess" "${env_args[@]}" -c "$dir" -n "$name" \
+    "exec $supervisor_cmd -- $node_cmd"
+  tmux set-option -t "$sess" remain-on-exit on
+  tmux pipe-pane -o -t "$sess" "cat >> '$log'"
+  if [[ "$reconnect" == "false" || "${PVP_RECONNECT:-}" == "0" ]]; then
+    echo "$name: started ($sess), one-shot mode, log: $log"
+  else
+    echo "$name: started ($sess) with auto-reconnect, log: $log"
+  fi
+}
+
+stop_one() {
+  local name="$1" sess
+  sess="$(session_of "$name")"
+  if ! is_running "$name"; then
+    echo "$name: not running"
+    return 0
+  fi
+  if ! pane_dead "$name"; then
+    tmux send-keys -l -t "$sess" -- "quit"
+    tmux send-keys -t "$sess" Enter
+    for _ in $(seq 1 20); do
+      sleep 0.25
+      pane_dead "$name" && break
+    done
+  fi
+  tmux kill-session -t "$sess" 2>/dev/null || true
+  echo "$name: stopped"
+}
+
+cmd_one() {
+  local name="$1"; shift
+  local sess
+  sess="$(session_of "$name")"
+  is_running "$name" || die "$name: not running (start it first)"
+  if pane_dead "$name"; then
+    die "$name: process exited; run '$0 restart $name'"
+  fi
+  supervisor_accepts_commands "$name" || die "$name: bot is offline/reconnecting; command not sent"
+  tmux send-keys -l -t "$sess" -- "$*"
+  tmux send-keys -t "$sess" Enter
+  echo "$name <- $*"
+}
+
+supervisor_summary() {
+  local file="$LOG_DIR/$1.supervisor.json"
+  [[ -f "$file" ]] || return 0
+  FILE="$file" node -e '
+    const fs = require("fs")
+    let data
+    try { data = JSON.parse(fs.readFileSync(process.env.FILE, "utf8")) } catch (_) { process.exit(0) }
+    if (data.state === "waiting") {
+      const seconds = Math.max(0, Math.ceil(((data.nextRestartAt || 0) - Date.now()) / 1000))
+      process.stdout.write(`retry ${seconds}s`)
+    } else if (data.state === "stopping" || data.state === "starting") {
+      process.stdout.write(data.state)
+    }
+  '
+}
+
+show_status() {
+  local name sess state user mode supervisor
+  printf '%-6s %-10s %-10s %-10s %s\n' BOT STATE USER MODE DIR
+  for name in $(bot_names); do
+    sess="$(session_of "$name")"
+    user="$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(String(c.connection?.username||""))' "$(bot_field "$name" dir)/config/bot.json" 2>/dev/null || echo '?')"
+    mode="$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(String(c.combat?.mode||"mixed"))' "$(bot_field "$name" dir)/config/bot.json" 2>/dev/null || echo '?')"
+    if is_running "$name"; then
+      if pane_dead "$name"; then
+        state="exited"
+      else
+        state="running"
+        supervisor="$(supervisor_summary "$name")"
+        [[ -n "$supervisor" ]] && state="$supervisor"
+      fi
+    else
+      state="stopped"
+    fi
+    printf '%-6s %-10s %-10s %-10s %s\n' "$name" "$state" "$user" "$mode" "$(bot_field "$name" dir)"
+  done
+}
+
+show_spoofer() {
+  local name dir file
+  printf '%-6s %-6s %-6s %-8s %-9s %-8s %-6s %s\n' BOT ON SENS STEP PACKETS GCD IDLE ERR
+  for name in $(bot_names); do
+    dir="$(bot_field "$name" dir)"
+    file="$dir/runtime/human-spoofer.json"
+    if [[ ! -f "$file" ]]; then
+      printf '%-6s %s\n' "$name" "no runtime/human-spoofer.json (started without the spoofer?)"
+      continue
+    fi
+    FILE="$file" NAME="$name" node -e '
+      const fs = require("fs")
+      let d
+      try { d = JSON.parse(fs.readFileSync(process.env.FILE, "utf8")) } catch (error) {
+        console.log("  " + process.env.NAME + ": unreadable status file (" + error.message + ")")
+        process.exit(0)
+      }
+      const r = d.rotation || {}
+      const i = d.idle || {}
+      const pad = (v, n) => String(v ?? "-").padEnd(n)
+      console.log(
+        pad(process.env.NAME, 6) +
+        pad(d.enabled ? "on" : "off", 6) +
+        pad(r.sensitivity, 6) +
+        pad(r.stepDegrees, 8) +
+        pad(r.packets, 9) +
+        pad(r.effectiveGcdDegrees, 8) +
+        pad(i.actions, 6) +
+        pad(d.errors, 3)
+      )
+    '
+  done
+}
+
+set_owner() {
+  local owner="$1"
+  [[ "$owner" =~ ^[A-Za-z0-9_]{1,16}$ ]] || die "owner must be a Minecraft name (1-16 letters/digits/underscore)"
+  OWNER="$owner" MANIFEST="$MANIFEST" node -e '
+    const fs = require("fs")
+    const manifestPath = process.env.MANIFEST
+    const owner = process.env.OWNER
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"))
+    manifest.owner = owner
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n")
+    for (const [name, bot] of Object.entries(manifest.bots)) {
+      const file = bot.dir + "/config/bot.json"
+      const config = JSON.parse(fs.readFileSync(file, "utf8"))
+      config.commands = config.commands || {}
+      const owners = Array.isArray(config.commands.owners) ? config.commands.owners : []
+      if (!owners.some(existing => String(existing).toLowerCase() === owner.toLowerCase())) owners.push(owner)
+      config.commands.owners = owners
+      config.commands.primaryOwner = owner
+      config.combat = config.combat || {}
+      config.combat.owner = { ...(config.combat.owner || {}), name: owner }
+      fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n")
+      console.log(`  ${name}: owner=${owner}`)
+    }
+  ' "$owner"
+  for name in $(bot_names); do
+    if is_running "$name" && ! pane_dead "$name" && supervisor_accepts_commands "$name"; then
+      cmd_one "$name" "reload config" >/dev/null
+      echo "  $name: config reloaded"
+    fi
+  done
+}
+
+set_password() {
+  local password="$1"
+  umask 077
+  printf 'MC_SERVER_PASSWORD=%q\n' "$password" > "$CONTROL_DIR/.env"
+  echo "saved $CONTROL_DIR/.env (mode 600)"
+}
+
+usage() {
+  cat <<EOF
+pvpctl - control the five updated PvP bots
+
+Usage:
+  pvpctl list
+  pvpctl start <bot|all> [--fresh] [--delay 8]
+  pvpctl stop <bot|all>
+  pvpctl restart <bot|all> [--fresh] [--delay 8]
+  pvpctl status
+  pvpctl cmd <bot> <console command...>
+  pvpctl cmdall <console command...>
+  pvpctl attach <bot>          # live console (Ctrl-b d to detach)
+  pvpctl logs <bot> [-f]
+  pvpctl owner <minecraftName> # set primary owner on all five bots
+  pvpctl team                  # sync the five names as teammates
+  pvpctl spoofer               # per-bot human-spoofer status (GCD profile)
+  pvpctl password <password>   # store MC_SERVER_PASSWORD in ./.env
+  pvpctl doctor
+
+Bots: $(bot_names)
+
+Examples:
+  ./pvpctl password 'your-server-password'
+  ./pvpctl start all
+  ./pvpctl cmd ours status
+  ./pvpctl cmdall mode smp
+  ./pvpctl owner lilylex
+  ./pvpctl spoofer
+  HUMAN_SPOOFER=0 ./pvpctl start ours   # disable the spoofer for one run
+  PVP_RECONNECT=0 ./pvpctl start ours   # one-shot process, no auto-reconnect
+  ./pvpctl attach ours
+EOF
+}
+
+main() {
+  need_node
+  local action="${1:-help}"
+  shift || true
+
+  case "$action" in
+    list)
+      show_status
+      ;;
+    start|restart)
+      need_tmux
+      ensure_known "${1:-}"
+      local target="${1:-}" fresh="no" delay="8"
+      shift || true
+      while [[ $# -gt 0 ]]; do
+        case "$1" in
+          --fresh) fresh="fresh" ;;
+          --delay)
+            [[ -n "${2:-}" ]] || die "--delay needs a number of seconds"
+            delay="$2"
+            shift
+            ;;
+          *) die "unknown start option '$1'" ;;
+        esac
+        shift
+      done
+      [[ "$delay" =~ ^[0-9]+$ ]] || die "--delay must be a whole number of seconds"
+      if [[ "$action" == "restart" || "$fresh" == "fresh" ]]; then
+        for name in $(expand_names "$target"); do
+          if is_running "$name"; then stop_one "$name"; fi
+        done
+      fi
+      if [[ "$fresh" == "fresh" ]]; then
+        for name in $(expand_names "$target"); do
+          write_username "$name" "$(fresh_username "$name")"
+        done
+      fi
+      echo "core: building shared TypeScript..."
+      (cd "$CONTROL_DIR/core" && npm run build >/dev/null)
+      node "$CONTROL_DIR/validate-playstyles.js"
+      sync_team
+      for name in $(expand_names "$target"); do
+        start_one "$name"
+        if [[ "$target" == "all" ]]; then sleep "$delay"; fi
+      done
+      reload_running ""
+      ;;
+    stop)
+      need_tmux
+      ensure_known "${1:-}"
+      for name in $(expand_names "${1:-}"); do stop_one "$name"; done
+      ;;
+    status)
+      need_tmux
+      show_status
+      ;;
+    spoofer|spoof)
+      show_spoofer
+      ;;
+    cmd)
+      need_tmux
+      ensure_known "${1:-}"
+      local name="${1:-}"; shift || true
+      [[ $# -gt 0 ]] || die "usage: pvpctl cmd <bot> <command...>"
+      cmd_one "$name" "$*"
+      ;;
+    cmdall)
+      need_tmux
+      [[ $# -gt 0 ]] || die "usage: pvpctl cmdall <command...>"
+      for name in $(bot_names); do
+        if is_running "$name" && ! pane_dead "$name" && supervisor_accepts_commands "$name"; then cmd_one "$name" "$*"; fi
+      done
+      ;;
+    attach|console)
+      need_tmux
+      ensure_known "${1:-}"
+      [[ -z "${TMUX:-}" ]] || die "detach from the current tmux session first (Ctrl-b d)"
+      is_running "${1:-}" || die "${1:-}: not running"
+      exec tmux attach -t "$(session_of "${1:-}")"
+      ;;
+    logs)
+      ensure_known "${1:-}"
+      [[ -f "$LOG_DIR/$1.log" ]] || die "no log for $1 yet"
+      if [[ "${2:-}" == "-f" ]]; then tail -n 40 -f "$LOG_DIR/$1.log"; else tail -n 60 "$LOG_DIR/$1.log"; fi
+      ;;
+    owner)
+      set_owner "${1:-}"
+      ;;
+    team)
+      node "$CONTROL_DIR/validate-playstyles.js"
+      sync_team
+      ;;
+    password)
+      [[ $# -eq 1 ]] || die "usage: pvpctl password <password>"
+      set_password "$1"
+      ;;
+    doctor)
+      local ok=1
+      need_tmux
+      for name in $(bot_names); do
+        local dir; dir="$(bot_field "$name" dir)"
+        if [[ ! -d "$dir" ]]; then echo "$name: MISSING $dir"; ok=0; continue; fi
+        if [[ ! -d "$dir/node_modules" ]]; then echo "$name: node_modules missing (run npm ci in $dir)"; ok=0; fi
+        if [[ ! -f "$dir/config/bot.json" ]]; then echo "$name: config/bot.json missing"; ok=0; fi
+        echo "$name: ok ($dir)"
+      done
+      node "$CONTROL_DIR/validate-playstyles.js" || ok=0
+      [[ -n "${MC_SERVER_PASSWORD:-}" ]] && echo "password: loaded" || echo "password: not set (./pvpctl password <password>)"
+      [[ "$ok" == "1" ]] || exit 1
+      ;;
+    help|-h|--help)
+      usage
+      ;;
+    *)
+      die "unknown command '$action' (try: pvpctl help)"
+      ;;
+  esac
+}
+
+main "$@"

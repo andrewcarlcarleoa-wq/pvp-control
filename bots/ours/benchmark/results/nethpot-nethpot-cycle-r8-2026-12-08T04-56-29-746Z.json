@@ -1,0 +1,20 @@
+{
+  "mode": "nethpot",
+  "label": "nethpot-cycle-r8",
+  "ourName": "KitMineN8",
+  "miaName": "KitMiaN8",
+  "durationSeconds": 100,
+  "ourKills": 13,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": false,
+  "miaKitClaimed": false,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": true,
+  "miaKill": false
+}

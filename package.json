@@ -1,0 +1,9 @@
+{
+  "name": "pvp-control",
+  "private": true,
+  "description": "Launch and supervise the five Mineflayer PvP bots.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check supervisor.js && node --check test/supervisor.test.js && node --check test/fixtures/fake-bot.js && bash -n pvpctl"
+  }
+}

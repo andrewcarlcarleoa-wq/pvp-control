@@ -1,0 +1,5 @@
+node_modules/
+runtime/
+*.log
+*.tmp
+__pycache__/

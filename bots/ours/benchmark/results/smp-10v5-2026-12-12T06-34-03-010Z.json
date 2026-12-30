@@ -1,0 +1,707 @@
+{
+  "mode": "smp",
+  "label": "10v5",
+  "durationSeconds": 600,
+  "targetKills": null,
+  "combatStarted": true,
+  "combatStartedAt": "2026-12-12T06:35:19.987Z",
+  "cancelled": true,
+  "cancelReason": "SIGINT",
+  "teams": [
+    {
+      "team": "A",
+      "size": 10,
+      "kills": 16,
+      "deaths": 38,
+      "environmentalDeaths": 9,
+      "bots": [
+        {
+          "id": "A01",
+          "name": "A01K1f854c9",
+          "architecture": "ours",
+          "kitClaimed": true,
+          "kitClaimError": "inventory-full",
+          "reclaims": 2,
+          "deaths": 6
+        },
+        {
+          "id": "A02",
+          "name": "A02MS2a8c66",
+          "architecture": "mia",
+          "kitClaimed": true,
+          "kitClaimError": "inventory-full",
+          "reclaims": 3,
+          "deaths": 9
+        },
+        {
+          "id": "A03",
+          "name": "A03ES37147b",
+          "architecture": "eddie",
+          "kitClaimed": true,
+          "kitClaimError": null,
+          "reclaims": 0,
+          "deaths": 0
+        },
+        {
+          "id": "A04",
+          "name": "A04DS4ffc67",
+          "architecture": "dash",
+          "kitClaimed": true,
+          "kitClaimError": null,
+          "reclaims": 1,
+          "deaths": 2
+        },
+        {
+          "id": "A05",
+          "name": "A05JSc7ee41",
+          "architecture": "jsk",
+          "kitClaimed": true,
+          "kitClaimError": null,
+          "reclaims": 1,
+          "deaths": 5
+        },
+        {
+          "id": "A06",
+          "name": "A06K199c974",
+          "architecture": "ours",
+          "kitClaimed": true,
+          "kitClaimError": "inventory-full",
+          "reclaims": 3,
+          "deaths": 8
+        },
+        {
+          "id": "A07",
+          "name": "A07MS8e1645",
+          "architecture": "mia",
+          "kitClaimed": true,
+          "kitClaimError": null,
+          "reclaims": 0,
+          "deaths": 0
+        },
+        {
+          "id": "A08",
+          "name": "A08ES68e91b",
+          "architecture": "eddie",
+          "kitClaimed": true,
+          "kitClaimError": "inventory-full",
+          "reclaims": 2,
+          "deaths": 3
+        },
+        {
+          "id": "A09",
+          "name": "A09DS180cf5",
+          "architecture": "dash",
+          "kitClaimed": true,
+          "kitClaimError": null,
+          "reclaims": 0,
+          "deaths": 0
+        },
+        {
+          "id": "A10",
+          "name": "A10JS852216",
+          "architecture": "jsk",
+          "kitClaimed": true,
+          "kitClaimError": "inventory-full",
+          "reclaims": 1,
+          "deaths": 5
+        }
+      ]
+    },
+    {
+      "team": "B",
+      "size": 5,
+      "kills": 23,
+      "deaths": 24,
+      "environmentalDeaths": 8,
+      "bots": [
+        {
+          "id": "B01",
+          "name": "B01K1cb97f4",
+          "architecture": "ours",
+          "kitClaimed": true,
+          "kitClaimError": null,
+          "reclaims": 1,
+          "deaths": 5
+        },
+        {
+          "id": "B02",
+          "name": "B02MS52a688",
+          "architecture": "mia",
+          "kitClaimed": true,
+          "kitClaimError": "inventory-full",
+          "reclaims": 2,
+          "deaths": 6
+        },
+        {
+          "id": "B03",
+          "name": "B03ES6b914f",
+          "architecture": "eddie",
+          "kitClaimed": true,
+          "kitClaimError": null,
+          "reclaims": 1,
+          "deaths": 5
+        },
+        {
+          "id": "B04",
+          "name": "B04DSfa4dec",
+          "architecture": "dash",
+          "kitClaimed": true,
+          "kitClaimError": null,
+          "reclaims": 0,
+          "deaths": 0
+        },
+        {
+          "id": "B05",
+          "name": "B05JS26330c",
+          "architecture": "jsk",
+          "kitClaimed": true,
+          "kitClaimError": "inventory-full",
+          "reclaims": 2,
+          "deaths": 8
+        }
+      ]
+    }
+  ],
+  "winner": "B",
+  "firstBlood": "B:B01K1cb97f4",
+  "deathEvents": [
+    {
+      "victim": "A04DS4ffc67",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:37:16] [chat] A04DS4ffc67 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A04DS4ffc67",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:37:16] [info] Target A04DS4ffc67 died; clearing lock"
+    },
+    {
+      "victim": "B01K1cb97f4",
+      "victimTeam": "B",
+      "killer": "A02MS2a8c66",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:54] [chat] B01K1cb97f4 was slain by A02MS2a8c66"
+    },
+    {
+      "victim": "B01K1cb97f4",
+      "victimTeam": "B",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:39:54] [info] Target B01K1cb97f4 died; clearing lock"
+    },
+    {
+      "victim": "B02MS52a688",
+      "victimTeam": "B",
+      "killer": "A08ES68e91b",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:54] [chat] B02MS52a688 was slain by A08ES68e91b"
+    },
+    {
+      "victim": "B02MS52a688",
+      "victimTeam": "B",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:39:54] [info] Target B02MS52a688 died; clearing lock"
+    },
+    {
+      "victim": "A06K199c974",
+      "victimTeam": "A",
+      "killer": "B03ES6b914f",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:39:54] [chat] A06K199c974 was slain by B03ES6b914f"
+    },
+    {
+      "victim": "A06K199c974",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:39:54] [info] Target A06K199c974 died; clearing lock"
+    },
+    {
+      "victim": "B05JS26330c",
+      "victimTeam": "B",
+      "killer": "A05JSc7ee41",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:55] [chat] B05JS26330c was slain by A05JSc7ee41"
+    },
+    {
+      "victim": "B05JS26330c",
+      "victimTeam": "B",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:39:55] [info] Target B05JS26330c died; clearing lock"
+    },
+    {
+      "victim": "B02MS52a688",
+      "victimTeam": "B",
+      "killer": "A08ES68e91b",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:55] [chat] B02MS52a688 was slain by A08ES68e91b"
+    },
+    {
+      "victim": "B02MS52a688",
+      "victimTeam": "B",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:39:55] [info] Target B02MS52a688 died; clearing lock"
+    },
+    {
+      "victim": "A06K199c974",
+      "victimTeam": "A",
+      "killer": "B03ES6b914f",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:39:55] [chat] A06K199c974 was slain by B03ES6b914f"
+    },
+    {
+      "victim": "B01K1cb97f4",
+      "victimTeam": "B",
+      "killer": "A02MS2a8c66",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:55] [chat] B01K1cb97f4 was slain by A02MS2a8c66"
+    },
+    {
+      "victim": "A06K199c974",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:39:55] [info] Target A06K199c974 died; clearing lock"
+    },
+    {
+      "victim": "B01K1cb97f4",
+      "victimTeam": "B",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:39:55] [info] Target B01K1cb97f4 died; clearing lock"
+    },
+    {
+      "victim": "B05JS26330c",
+      "victimTeam": "B",
+      "killer": "A05JSc7ee41",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:56] [chat] B05JS26330c was slain by A05JSc7ee41"
+    },
+    {
+      "victim": "B02MS52a688",
+      "victimTeam": "B",
+      "killer": "A08ES68e91b",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:56] [chat] B02MS52a688 was slain by A08ES68e91b"
+    },
+    {
+      "victim": "A06K199c974",
+      "victimTeam": "A",
+      "killer": "B03ES6b914f",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:39:56] [chat] A06K199c974 was slain by B03ES6b914f"
+    },
+    {
+      "victim": "B05JS26330c",
+      "victimTeam": "B",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:39:56] [info] Target B05JS26330c died; clearing lock"
+    },
+    {
+      "victim": "A06K199c974",
+      "victimTeam": "A",
+      "killer": "B03ES6b914f",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:39:57] [chat] A06K199c974 was slain by B03ES6b914f"
+    },
+    {
+      "victim": "B05JS26330c",
+      "victimTeam": "B",
+      "killer": "A05JSc7ee41",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:57] [chat] B05JS26330c was slain by A05JSc7ee41"
+    },
+    {
+      "victim": "B01K1cb97f4",
+      "victimTeam": "B",
+      "killer": "A02MS2a8c66",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:57] [chat] B01K1cb97f4 was slain by A02MS2a8c66"
+    },
+    {
+      "victim": "B05JS26330c",
+      "victimTeam": "B",
+      "killer": "A05JSc7ee41",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:39:58] [chat] B05JS26330c was slain by A05JSc7ee41"
+    },
+    {
+      "victim": "B02MS52a688",
+      "victimTeam": "B",
+      "killer": "A08ES68e91b",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:40:00] [chat] B02MS52a688 was slain by A08ES68e91b"
+    },
+    {
+      "victim": "A06K199c974",
+      "victimTeam": "A",
+      "killer": "B03ES6b914f",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:00] [chat] A06K199c974 was slain by B03ES6b914f"
+    },
+    {
+      "victim": "B05JS26330c",
+      "victimTeam": "B",
+      "killer": "A05JSc7ee41",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:40:00] [chat] B05JS26330c was slain by A05JSc7ee41"
+    },
+    {
+      "victim": "B05JS26330c",
+      "victimTeam": "B",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:40:00] [info] Target B05JS26330c died; clearing lock"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:07] [chat] A02MS2a8c66 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:08] [chat] A02MS2a8c66 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:09] [chat] A02MS2a8c66 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:10] [chat] A02MS2a8c66 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:13] [chat] A02MS2a8c66 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:16] [chat] A02MS2a8c66 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:17] [chat] A02MS2a8c66 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:40:17] [info] Target A02MS2a8c66 died; clearing lock"
+    },
+    {
+      "victim": "A02MS2a8c66",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:20] [chat] A02MS2a8c66 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A05JSc7ee41",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:22] [chat] A05JSc7ee41 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A05JSc7ee41",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:40:22] [info] Target A05JSc7ee41 died; clearing lock"
+    },
+    {
+      "victim": "A05JSc7ee41",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:23] [chat] A05JSc7ee41 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A05JSc7ee41",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:24] [chat] A05JSc7ee41 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A05JSc7ee41",
+      "victimTeam": "A",
+      "killer": "B01K1cb97f4",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:26] [chat] A05JSc7ee41 was slain by B01K1cb97f4"
+    },
+    {
+      "victim": "A08ES68e91b",
+      "victimTeam": "A",
+      "killer": "B02MS52a688",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:29] [chat] A08ES68e91b was slain by B02MS52a688"
+    },
+    {
+      "victim": "A08ES68e91b",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:40:29] [info] Target A08ES68e91b died; clearing lock"
+    },
+    {
+      "victim": "B03ES6b914f",
+      "victimTeam": "B",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:40:31] [chat] B03ES6b914f was slain by A06K199c974"
+    },
+    {
+      "victim": "B03ES6b914f",
+      "victimTeam": "B",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:40:31] [info] Target B03ES6b914f died; clearing lock"
+    },
+    {
+      "victim": "B03ES6b914f",
+      "victimTeam": "B",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:40:32] [chat] B03ES6b914f was slain by A06K199c974"
+    },
+    {
+      "victim": "B03ES6b914f",
+      "victimTeam": "B",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:40:33] [chat] B03ES6b914f was slain by A06K199c974"
+    },
+    {
+      "victim": "A08ES68e91b",
+      "victimTeam": "A",
+      "killer": "B02MS52a688",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:34] [chat] A08ES68e91b was slain by B02MS52a688"
+    },
+    {
+      "victim": "B03ES6b914f",
+      "victimTeam": "B",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": "A",
+      "line": "[06:40:35] [chat] B03ES6b914f was slain by A06K199c974"
+    },
+    {
+      "victim": "A10JS852216",
+      "victimTeam": "A",
+      "killer": "B05JS26330c",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:58] [chat] A10JS852216 was slain by B05JS26330c"
+    },
+    {
+      "victim": "A10JS852216",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:40:58] [info] Target A10JS852216 died; clearing lock"
+    },
+    {
+      "victim": "A10JS852216",
+      "victimTeam": "A",
+      "killer": "B05JS26330c",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:40:59] [chat] A10JS852216 was slain by B05JS26330c"
+    },
+    {
+      "victim": "A10JS852216",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:40:59] [info] Target A10JS852216 died; clearing lock"
+    },
+    {
+      "victim": "A10JS852216",
+      "victimTeam": "A",
+      "killer": "B05JS26330c",
+      "killerTeam": "B",
+      "creditedTeam": "B",
+      "line": "[06:41:00] [chat] A10JS852216 was slain by B05JS26330c"
+    },
+    {
+      "victim": "A06K199c974",
+      "victimTeam": "A",
+      "killer": null,
+      "killerTeam": null,
+      "creditedTeam": null,
+      "line": "[06:41:11] [info] Target A06K199c974 died; clearing lock"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "victimTeam": "A",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": null,
+      "line": "[06:41:16] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "victimTeam": "A",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": null,
+      "line": "[06:41:17] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "victimTeam": "A",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": null,
+      "line": "[06:41:19] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "victimTeam": "A",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": null,
+      "line": "[06:41:21] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "victimTeam": "A",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": null,
+      "line": "[06:41:22] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "victimTeam": "A",
+      "killer": "A06K199c974",
+      "killerTeam": "A",
+      "creditedTeam": null,
+      "line": "[06:41:24] [chat] A01K1f854c9 was shot by A06K199c974"
+    }
+  ],
+  "friendlyFire": [
+    {
+      "victim": "A01K1f854c9",
+      "killer": "A06K199c974",
+      "team": "A",
+      "line": "[06:41:16] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "killer": "A06K199c974",
+      "team": "A",
+      "line": "[06:41:17] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "killer": "A06K199c974",
+      "team": "A",
+      "line": "[06:41:19] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "killer": "A06K199c974",
+      "team": "A",
+      "line": "[06:41:21] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "killer": "A06K199c974",
+      "team": "A",
+      "line": "[06:41:22] [chat] A01K1f854c9 was shot by A06K199c974"
+    },
+    {
+      "victim": "A01K1f854c9",
+      "killer": "A06K199c974",
+      "team": "A",
+      "line": "[06:41:24] [chat] A01K1f854c9 was shot by A06K199c974"
+    }
+  ],
+  "invalidMovement": false,
+  "keepaliveTimeout": true,
+  "unexpectedDisconnect": false,
+  "valid": false
+}

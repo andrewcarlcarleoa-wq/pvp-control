@@ -1,0 +1,802 @@
+{
+  "connection": {
+    "host": "benchmark.playwithbao.com",
+    "port": 46402,
+    "username": "A01K166535d",
+    "auth": "offline",
+    "version": "1.21.11",
+    "checkTimeoutIntervalMs": 90000
+  },
+  "serverAuth": {
+    "enabled": true,
+    "password": "",
+    "registerCommand": "/register {password} {password}",
+    "loginCommand": "/login {password}",
+    "registerPatterns": [
+      "/register",
+      "register password",
+      "please register",
+      "use /register"
+    ],
+    "loginPatterns": [
+      "/login",
+      "login password",
+      "please login",
+      "use /login"
+    ],
+    "cooldownMs": 4000,
+    "registrationBlocked": false,
+    "afterAuthCommand": "/kit starter",
+    "afterAuthCommandDelayMs": 8000
+  },
+  "captcha": {
+    "outputDir": "runtime/captcha"
+  },
+  "humanize": {
+    "enabled": true,
+    "aimSmoothing": 0.55,
+    "aimResponsiveness": 14,
+    "aimJitter": 0.006,
+    "verticalJitter": 0.003,
+    "errorIntervalMs": 120,
+    "errorResponsiveness": 8,
+    "aimFrictionRadius": 0.6,
+    "clickBaseMs": 0,
+    "clickVarianceMs": 18,
+    "reactionDelayMs": 0,
+    "reactionVarianceMs": 20,
+    "maxAimStep": 0.8
+  },
+  "debug": {
+    "dashboard": true,
+    "dashboardMs": 2000,
+    "logFights": true
+  },
+  "commands": {
+    "owners": [],
+    "allowAllMinecraftChat": false,
+    "ackInChat": false,
+    "group": "group1",
+    "groupLeader": true,
+    "primaryOwner": ""
+  },
+  "kitpvp": {
+    "enabled": false,
+    "autoJoin": false,
+    "autoJoinAfterAuth": false,
+    "behaviorAfterKit": "none",
+    "joinCommand": "/kitpvp",
+    "joinDelayMs": 10000,
+    "afterAuthJoinDelayMs": 8000,
+    "joinCooldownMs": 5000,
+    "selectorUseDelayMs": 1500,
+    "kitSelector": {
+      "enabled": false,
+      "names": [
+        "kit selector",
+        "kit_selector",
+        "leather",
+        "leather_chestplate"
+      ],
+      "rightClickDelayMs": 150
+    },
+    "kit": {
+      "autoSelect": false,
+      "names": [
+        "pvp",
+        "pvp_kit",
+        "iron_chestplate"
+      ],
+      "windowTitlePatterns": [
+        "kits",
+        "kit"
+      ],
+      "selectDelayMs": 350,
+      "manualSelectDelayMs": 700
+    },
+    "randomTeleport": {
+      "enabled": true,
+      "autoAfterKit": false,
+      "afterKitDelayMs": 1200,
+      "behaviorAfterUse": "guard",
+      "names": [
+        "random teleport",
+        "random_teleport",
+        "teleporter"
+      ],
+      "itemNames": [
+        "random teleport",
+        "random_teleport",
+        "teleporter",
+        "compass",
+        "ender_pearl"
+      ],
+      "entitySearchRadius": 18,
+      "reachDistance": 3.1,
+      "moveTimeoutMs": 4500,
+      "lookHeight": 1.6,
+      "rightClickDelayMs": 150,
+      "attackFallback": true,
+      "cooldownMs": 5000
+    }
+  },
+  "combat": {
+    "enabled": true,
+    "mode": "smp",
+    "behavior": "guard",
+    "cycle": {
+      "enabled": true,
+      "strafeMs": 10000,
+      "openingCritMs": 5000,
+      "spacingMs": 5000,
+      "critMs": 20000
+    },
+    "ranged": {
+      "enabled": true,
+      "minDistance": 4,
+      "maxDistance": 32,
+      "preferredMinDistance": 7,
+      "preferredMaxDistance": 18,
+      "drawMs": 850,
+      "cooldownMs": 900,
+      "reloadCheckMs": 2000,
+      "backgroundReload": true,
+      "backgroundReloadChance": 0.05,
+      "backgroundReloadMinGapMs": 3000,
+      "bowSpeed": 55,
+      "crossbowSpeed": 45,
+      "gravity": 0.05
+    },
+    "uhc": {
+      "trapCombo": true,
+      "counterWater": true,
+      "selfExtinguish": true,
+      "selfExtinguishCooldownMs": 1164,
+      "trapDistance": 4.2,
+      "waterCounterRadius": 4,
+      "priorities": {
+        "cobweb": 0.05,
+        "lava": 0.02,
+        "water": 0.02,
+        "lavaCombo": 0.02,
+        "webCombo": 0.02
+      }
+    },
+    "friends": [
+      "A02MS8d2924",
+      "A03ESa79208",
+      "A04DS740edc",
+      "A05JSfd1ff4",
+      "A06K1f362cf",
+      "A07MScb2da4",
+      "A08ES3d6357",
+      "A09DSde7caa",
+      "A10JSdbef8c"
+    ],
+    "targetWhitelist": [
+      "B01K1040578",
+      "B02MS5b5a3d",
+      "B03ESa58576",
+      "B04DScba474",
+      "B05JSc61096"
+    ],
+    "owner": {
+      "name": "",
+      "follow": true,
+      "autoFollowFromStandby": false,
+      "followDistance": 8,
+      "followRange": 3.5,
+      "followRefreshMs": 1000,
+      "protectDistance": 10,
+      "protectUrgentDistance": 6
+    },
+    "team": {
+      "enabled": true,
+      "teammates": [
+        "A02MS8d2924",
+        "A03ESa79208",
+        "A04DS740edc",
+        "A05JSfd1ff4",
+        "A06K1f362cf",
+        "A07MScb2da4",
+        "A08ES3d6357",
+        "A09DSde7caa",
+        "A10JSdbef8c"
+      ],
+      "sameTeamColor": true,
+      "sameNamePrefix": false
+    },
+    "prioritizePlayers": true,
+    "targetHostileMobs": false,
+    "hostileMobMaxDistance": 22,
+    "hostileMobDangerDistance": 8,
+    "hostileMobNames": [
+      "blaze",
+      "bogged",
+      "breeze",
+      "cave_spider",
+      "creeper",
+      "drowned",
+      "elder_guardian",
+      "enderman",
+      "endermite",
+      "evoker",
+      "ghast",
+      "guardian",
+      "hoglin",
+      "husk",
+      "magma_cube",
+      "phantom",
+      "piglin_brute",
+      "pillager",
+      "ravager",
+      "shulker",
+      "silverfish",
+      "skeleton",
+      "slime",
+      "spider",
+      "stray",
+      "vex",
+      "vindicator",
+      "warden",
+      "witch",
+      "wither_skeleton",
+      "zoglin",
+      "zombie",
+      "zombie_villager",
+      "zombified_piglin"
+    ],
+    "maxTargetDistance": 64,
+    "targetLockMs": 1500,
+    "targetReacquireMs": 1800,
+    "maceEvasionDistance": 10,
+    "maceEvasionSideSwitchMs": 180,
+    "cobwebAvoidance": {
+      "enabled": true,
+      "lookAhead": 1.6,
+      "sidestepMs": 550
+    },
+    "idleWander": {
+      "enabled": false,
+      "walkMinMs": 350,
+      "walkMaxMs": 900,
+      "pauseMinMs": 500,
+      "pauseMaxMs": 1400
+    },
+    "obstaclePearl": {
+      "stuckMs": 1100,
+      "cooldownMs": 12000,
+      "jumpCooldownMs": 300
+    },
+    "pathfindDistance": 7,
+    "attackRange": 3.15,
+    "attackCooldownMs": 625,
+    "axeAttackCooldownMs": 1000,
+    "attackCooldownVarianceMs": 15,
+    "tickMs": 75,
+    "aim": {
+      "headOffset": 1.45,
+      "lead": 0.12
+    },
+    "prediction": {
+      "enabled": true,
+      "historyMs": 1200,
+      "aimLeadMin": 0.1,
+      "aimLeadMax": 0.26,
+      "distanceLeadScale": 0.025,
+      "jumpLeadY": 0.18,
+      "strafeSideSwitchMs": 260,
+      "pearlTracking": true,
+      "pearlLandingTicks": 24,
+      "projectileGravity": 0.03
+    },
+    "threat": {
+      "lowHpThreshold": 5,
+      "lowHpWeight": 30,
+      "strongEnemyWeight": 6,
+      "stickiness": 25
+    },
+    "crit": {
+      "enabled": true,
+      "jumpBeforeHitMs": 245,
+      "maxDistance": 1.2,
+      "priorityChance": 0.09
+    },
+    "strafe": {
+      "enabled": true,
+      "sideSwitchMs": 320,
+      "closeDistance": 4.4
+    },
+    "ws": {
+      "enabled": true,
+      "retreatMs": 210,
+      "pushMs": 220
+    },
+    "cpvp": {
+      "enabled": false,
+      "strategy": "auto",
+      "minimumHealth": 16,
+      "targetRadius": 4.25,
+      "crystal": {
+        "minimumSelfDistance": 7.5,
+        "targetRadius": 4.5,
+        "cooldownMs": 700,
+        "detonateCooldownMs": 850
+      },
+      "anchor": {
+        "minimumSelfDistance": 7.5,
+        "cooldownMs": 150,
+        "placeSettleMs": 120,
+        "armDelayMs": 100,
+        "detonateAtCharges": 1
+      }
+    },
+    "combo": {
+      "enabled": true,
+      "spacingMin": 1.05,
+      "spacingMax": 5.05,
+      "wTap": true,
+      "wTapReleaseMs": 70,
+      "wTapResumeMs": 80,
+      "wTapCooldownMs": 120
+    },
+    "hitSelect": {
+      "enabled": true,
+      "afterHurtMs": 650,
+      "closeCritDistance": 1.65,
+      "counterDelayMs": 75
+    },
+    "momentumBreak": {
+      "enabled": true,
+      "afterHurtMs": 450,
+      "backMs": 130,
+      "jumpReset": true
+    },
+    "shield": {
+      "enabled": true,
+      "useDefensively": false,
+      "defensiveHealth": 12,
+      "defensiveDistance": 4.2,
+      "raiseMs": 420,
+      "cooldownMs": 1200,
+      "axeDisable": true,
+      "disableDistance": 3.2,
+      "disableCooldownMs": 950,
+      "targetShieldAssumeMs": 2600
+    },
+    "escapePearl": {
+      "enabled": true,
+      "healthThreshold": 8,
+      "targetDistance": 7,
+      "cooldownMs": 20000,
+      "aimDistance": 9,
+      "aimHeight": 3,
+      "throwDelayMs": 150,
+      "itemNames": [
+        "ender_pearl"
+      ]
+    },
+    "blissGems": {
+      "enabled": false,
+      "itemKeywords": [
+        "bliss gem",
+        "bliss_gem",
+        "bliss",
+        "sculk shard",
+        "sculk_shard",
+        "echo shard",
+        "echo_shard",
+        "gem"
+      ],
+      "cooldownMs": 31000,
+      "boostDurationMs": 10000,
+      "boostHits": 4,
+      "activateDistance": 4,
+      "useDelayMs": 150,
+      "boostActivateDistance": 8,
+      "itemNames": [
+        "sculk_shard",
+        "echo_shard"
+      ]
+    },
+    "chasePearl": {
+      "enabled": true,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "cooldownMs": 10000,
+      "leadSeconds": 0.35,
+      "throwDelayMs": 150,
+      "itemNames": [
+        "ender_pearl"
+      ]
+    },
+    "cobwebEscapePearl": {
+      "enabled": true,
+      "stuckMs": 0,
+      "attemptCooldownMs": 1000,
+      "blockedEscapeMs": 1000
+    },
+    "killMaxTargetDistance": 250,
+    "slowFallingCrossbow": {
+      "enabled": false,
+      "minDistance": 6,
+      "maxDistance": 64,
+      "cooldownMs": 31000,
+      "retryCooldownMs": 1500,
+      "aimSettleMs": 100,
+      "autoReload": true,
+      "autoReloadMs": 2000
+    },
+    "groupRegroupDelayMs": 4000,
+    "groupTargetAcquireTimeoutMs": 30000,
+    "airborneWindCharge": {
+      "enabled": true,
+      "minDistance": 4,
+      "maxDistance": 18,
+      "minVerticalVelocity": 0.08,
+      "cooldownMs": 2500,
+      "aimLeadSeconds": 0.18,
+      "useDelayMs": 60
+    },
+    "stunSlam": {
+      "enabled": true,
+      "maxVerticalVelocity": -0.08
+    },
+    "maceSlam": {
+      "enabled": true,
+      "maxVerticalVelocity": -0.08
+    },
+    "backupSafety": {
+      "criticalHealth": 5,
+      "attackerMemoryMs": 6000,
+      "backupCooldownMs": 12000,
+      "postGapFightMs": 5000,
+      "criticalGapRetryMs": 1000,
+      "standbyRetaliationMs": 15000,
+      "standbyAttackerRadius": 12
+    },
+    "mendRetreat": {
+      "enabled": true,
+      "startRemainingDurability": 100,
+      "resumeRemainingDurability": 200,
+      "escapeDistance": 12,
+      "safeDistance": 10,
+      "pearlCooldownMs": 6000,
+      "interruptCooldownMs": 8000,
+      "waypointDistance": 12,
+      "waypointRefreshMs": 8000,
+      "retreatMessage": "",
+      "startRemainingRatio": 0.4,
+      "resumeRemainingRatio": 0.85
+    },
+    "multiTarget": {
+      "maxTargets": 10,
+      "holdMs": 4000,
+      "switchMargin": 600
+    },
+    "respawnKit": null,
+    "smp": {
+      "defensiveShield": true,
+      "debugThreats": false,
+      "trapDistance": 3.4,
+      "bowMinDistance": 4,
+      "bowMaxDistance": 32
+    },
+    "playstyle": {
+      "styleKey": "duelist-anchor"
+    }
+  },
+  "healing": {
+    "enabled": true,
+    "preferPotions": false,
+    "eatMidFight": false,
+    "fightWhileGapping": true,
+    "retreatHealth": 6,
+    "reengageHealth": 10,
+    "panicHealth": 5,
+    "emergencyHealth": 7,
+    "normalHealth": 9,
+    "safeGapDistance": 4.8,
+    "minGapIntervalMs": 3200,
+    "minEmergencyGapIntervalMs": 900,
+    "goldenAppleNames": [
+      "enchanted_golden_apple",
+      "golden_apple"
+    ],
+    "healingPotionNames": [
+      "splash_potion",
+      "potion"
+    ],
+    "foodNames": [
+      "golden_carrot",
+      "cooked_beef",
+      "cooked_porkchop",
+      "cooked_mutton",
+      "cooked_chicken",
+      "cooked_rabbit",
+      "cooked_cod",
+      "cooked_salmon",
+      "bread",
+      "pumpkin_pie",
+      "apple",
+      "beef",
+      "porkchop",
+      "rabbit",
+      "chicken",
+      "cod",
+      "salmon",
+      "mutton",
+      "cookie"
+    ],
+    "buffPotions": {
+      "enabled": true,
+      "minTargetDistance": 0,
+      "checkMs": 500,
+      "durationMs": 90000,
+      "durationByEffectMs": {
+        "fire_resistance": 180000
+      },
+      "refreshLeadTicks": 40
+    },
+    "goldenAppleMinUseMs": 1800,
+    "gapAbsorptionGuardMs": 6000,
+    "preFightGapple": {
+      "enabled": true,
+      "health": 19,
+      "minDistance": 5,
+      "cooldownMs": 12000
+    },
+    "criticalPotionHealth": 5,
+    "gappleRecoveryHealth": 7,
+    "totemRecovery": {
+      "enabled": false
+    },
+    "clearRetreatOnAbsorption": false
+  },
+  "inventory": {
+    "goldenAppleOffhand": false,
+    "keepItems": [
+      "shield",
+      "bow",
+      "arrow",
+      "tipped_arrow",
+      "firework_rocket",
+      "elytra",
+      "fishing_rod"
+    ],
+    "potionIds": {
+      "12": "fire_resistance",
+      "15": "swiftness",
+      "25": "healing",
+      "36": "strength"
+    },
+    "autoEquipArmor": true,
+    "armorCheckMs": 1200,
+    "autoRefillHotbar": true,
+    "hotbarRefillMs": 1800,
+    "hotbar": [
+      {
+        "slot": 0,
+        "type": "weapon"
+      },
+      {
+        "slot": 1,
+        "type": "goldenApple"
+      },
+      {
+        "slot": 2,
+        "type": "axe"
+      },
+      {
+        "slot": 3,
+        "type": "enderPearl"
+      },
+      {
+        "slot": 4,
+        "type": "strengthPotion"
+      },
+      {
+        "slot": 5,
+        "type": "speedPotion"
+      },
+      {
+        "slot": 6,
+        "type": "fireResPotion"
+      },
+      {
+        "slot": 7,
+        "type": "bow"
+      },
+      {
+        "slot": 8,
+        "type": "cobweb"
+      }
+    ],
+    "weapons": [
+      "netherite_sword",
+      "diamond_sword",
+      "iron_sword",
+      "netherite_axe",
+      "diamond_axe",
+      "iron_axe",
+      "mace",
+      "netherite_spear",
+      "diamond_spear",
+      "iron_spear",
+      "copper_spear",
+      "golden_spear",
+      "stone_spear",
+      "wooden_spear"
+    ],
+    "autoClean": {
+      "enabled": true,
+      "intervalMs": 30000,
+      "dropDelayMs": 100
+    },
+    "autoMend": {
+      "enabled": true,
+      "checkMs": 8000,
+      "durabilityThreshold": 0.35,
+      "maxBottlesPerVisit": 10,
+      "throwIntervalMs": 140,
+      "emergencyDurabilityThreshold": 0.1,
+      "emergencyCooldownMs": 10000
+    },
+    "shieldOffhand": true,
+    "totemHealth": 4
+  },
+  "shopRefill": {
+    "enabled": false,
+    "command": "/shop",
+    "combatDurationMs": 15000,
+    "safeRadius": 24,
+    "retryCooldownMs": 30000,
+    "clickDelayMs": 120,
+    "confirmDelayMs": 180,
+    "purchaseWaitMs": 700,
+    "items": [
+      {
+        "name": "ender_pearl",
+        "title": "ender pearl",
+        "minimum": 1,
+        "target": 32
+      },
+      {
+        "name": "totem_of_undying",
+        "title": "totem of undying",
+        "minimum": 1,
+        "target": 10
+      },
+      {
+        "name": "golden_apple",
+        "title": "golden apple",
+        "minimum": 1,
+        "target": 64
+      }
+    ]
+  },
+  "utility": {
+    "placementBackoffMs": 4000,
+    "cobweb": {
+      "enabled": true,
+      "names": [
+        "cobweb"
+      ],
+      "headWeb": true,
+      "frontWeb": true,
+      "minSelfDistance": 1.8,
+      "triggerDistance": 3.25,
+      "cooldownMs": 1400
+    },
+    "selfTrap": {
+      "enabled": true,
+      "health": 2,
+      "cooldownMs": 4500,
+      "escapeDelayMs": 1800
+    },
+    "waterBucket": {
+      "enabled": true,
+      "names": [
+        "water_bucket"
+      ],
+      "emptyBucketNames": [
+        "bucket"
+      ],
+      "cooldownMs": 388,
+      "pickupDelayMs": 2910,
+      "pickupRadius": 5
+    },
+    "lava": {
+      "enabled": true,
+      "names": [
+        "lava_bucket"
+      ],
+      "preferWebbedTargets": true,
+      "critAfterPlace": true,
+      "triggerDistance": 3.8,
+      "cooldownMs": 3200,
+      "minSelfDistance": 2.6,
+      "pickupDelayMs": 1500,
+      "pickupRadius": 5
+    },
+    "blocks": {
+      "enabled": true,
+      "names": [
+        "cobblestone",
+        "stone",
+        "oak_planks",
+        "spruce_planks",
+        "dirt",
+        "obsidian"
+      ],
+      "triggerDistance": 2.7,
+      "cooldownMs": 850
+    }
+  },
+  "backup": {
+    "enabled": false,
+    "botNames": [
+      "MiaEldarth",
+      "Eddielpck",
+      "TheDashKiller2k",
+      "JSKMPotter3100",
+      "CookieNoob05",
+      "CookieNoob06",
+      "CookieNoob07",
+      "CookieNoob08",
+      "CookieNoob09",
+      "CookieNoob10"
+    ],
+    "pollMs": 500,
+    "requestLifetimeMs": 15000,
+    "retentionMs": 120000
+  },
+  "work": {
+    "workers": [
+      "MiaEldarth",
+      "Eddielpck",
+      "TheDashKiller2k",
+      "JSKMPotter3100"
+    ],
+    "maxClearBlocks": 4096,
+    "maxWoodLogs": 512,
+    "woodSearchRadius": 32,
+    "maxTravelDistance": 128,
+    "pathTimeoutMs": 12000,
+    "combatDrainTimeoutMs": 2500,
+    "protectedBlocks": []
+  },
+  "serverJourney": {
+    "enabled": false,
+    "timeoutMs": 30000,
+    "pollIntervalMs": 200,
+    "premiumReconnectDelayMs": 1500,
+    "practiceNpcFallback": true,
+    "practiceNpcSearchRadius": 64,
+    "practiceNpcReachDistance": 3.1,
+    "practiceNpcMoveTimeoutMs": 15000,
+    "serverSelectorTitlePatterns": [
+      "server",
+      "selector",
+      "game"
+    ],
+    "manhuntSelectorTitlePatterns": [
+      "manhunt",
+      "selector",
+      "game"
+    ],
+    "manhuntMenuTitlePatterns": [
+      "manhunt",
+      "kit"
+    ],
+    "pvpPracticeLabel": "pvp practice",
+    "manhuntSelectorLabel": "manhunt kit",
+    "manhuntMenuLabel": "manhunt kit"
+  },
+  "fusionLobby": {
+    "enabled": false
+  },
+  "fusionKit": {
+    "enabled": false
+  }
+}

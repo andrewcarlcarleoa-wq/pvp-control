@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "eddie",
+  "state": "stopped",
+  "supervisorPid": 43316,
+  "childPid": null,
+  "run": 3,
+  "failures": 3,
+  "restarts": 3,
+  "reconnectEnabled": true,
+  "nextRestartAt": null,
+  "lastExit": {
+    "code": 0,
+    "signal": null,
+    "uptimeMs": 3877,
+    "at": "2026-12-24T14:28:33.544Z"
+  },
+  "stopReason": "console quit",
+  "updatedAt": "2026-12-24T14:28:46.163Z"
+}

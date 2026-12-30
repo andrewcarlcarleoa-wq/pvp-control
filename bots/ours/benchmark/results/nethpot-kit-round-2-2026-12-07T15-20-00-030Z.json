@@ -1,0 +1,17 @@
+{
+  "mode": "nethpot",
+  "label": "kit-round-2",
+  "ourName": "KitMineN2",
+  "miaName": "KitMiaN2",
+  "durationSeconds": 120,
+  "ourKills": 1,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": true,
+  "miaKill": false
+}

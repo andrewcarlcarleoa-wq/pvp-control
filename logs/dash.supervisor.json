@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "dash",
+  "state": "stopped",
+  "supervisorPid": 16416,
+  "childPid": null,
+  "run": 8,
+  "failures": 3,
+  "restarts": 7,
+  "reconnectEnabled": true,
+  "nextRestartAt": null,
+  "lastExit": {
+    "code": 0,
+    "signal": null,
+    "uptimeMs": 10811,
+    "at": "2026-12-13T08:38:44.230Z"
+  },
+  "stopReason": "console quit",
+  "updatedAt": "2026-12-13T08:38:44.230Z"
+}

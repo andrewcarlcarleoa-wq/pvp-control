@@ -1,0 +1,23 @@
+{
+  "mode": "smp",
+  "label": "smp-marathon-r10",
+  "ourName": "KS234e38f5",
+  "miaName": "MSf97cbba7",
+  "durationSeconds": 300,
+  "ourKills": 20,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 4,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "ourKitClaimed": true,
+  "miaKitClaimed": true,
+  "ourKitClaimError": null,
+  "miaKitClaimError": null,
+  "combatStarted": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": true,
+  "miaKill": false,
+  "valid": true
+}

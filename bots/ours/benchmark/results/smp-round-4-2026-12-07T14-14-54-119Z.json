@@ -1,0 +1,15 @@
+{
+  "mode": "smp",
+  "label": "round-4",
+  "durationSeconds": 90,
+  "ourKills": 19,
+  "miaKills": 0,
+  "ourOtherDeaths": 0,
+  "miaOtherDeaths": 0,
+  "ourTargetAcquired": true,
+  "miaTargetAcquired": true,
+  "invalidMovement": false,
+  "keepaliveTimeout": false,
+  "ourKill": true,
+  "miaKill": false
+}
